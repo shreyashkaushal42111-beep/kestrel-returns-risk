@@ -20,7 +20,7 @@
 
 **Honest hours spent.** 18
 
-**Repository.** [Public GitHub repository](https://github.com/shreyashkaushal42111-beep/kestrel-returns-risk). The private local repository contains the root-level predictions. Evaluators with the original pack can regenerate them with `python train.py`.
+**Repository.** [Public GitHub repository](https://github.com/shreyashkaushal42111-beep/kestrel-returns-risk). The [reviewer archive](predictions.csv.zip) contains the submitted predictions.csv at its root. Use the original test pack and the extraction instructions in the [README](README.md#retrieve-the-submitted-predictions).
 
 **Inference cost.** ₹0 in metered API fees per score × 700 orders = ₹0 per month on the local implementation. Compute, electricity and operations still have costs; no hosting quote is assumed. The projected 124 completed calls cost roughly ₹5,580 per 700 orders, already included in the net estimate.
 

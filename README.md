@@ -46,7 +46,14 @@ Training prints the chronological evaluation, rewrites `model.json` and writes `
 - [Submission answers](submission-form.md) and [walkthrough](walkthrough.mp4).
 - [Aggregate backtest](backtest.json) and reproducible scoring code. Evaluators can regenerate the order scores using the original pack.
 
-## Handling and handoff
+## Retrieve the submitted predictions
 
-Operations policy v4.1 §10 restricts publication of customer and operational data. Keep the original pack and the order-level predictions inside the engagement. The assignment asks for predictions in the repository root, so use the private local submission copy for those scores. A public code-only export must exclude the predictions from every commit in its history. The local server is a loopback demonstration. Measure call completion, cancellations, margin and customer experience before automating decisions.
+The [encrypted ZIP](predictions.csv.zip) contains the original `predictions.csv` at its root, with all 2,096 order IDs and scores. Operations policy §10 restricts public sharing of order-level data. Reviewers with the assignment pack can extract the submitted CSV without retraining. Use the original `test_unlabelled.csv`, rather than a copy re-saved in Excel.
 
+From the repository root, place the original file in `data/test_unlabelled.csv` and run the following command to display the ZIP password locally:
+
+```sh
+python -c "from pathlib import Path; import hashlib; s=Path('data/test_unlabelled.csv').read_text(encoding='utf-8-sig').rstrip(chr(10)); print(hashlib.sha256(s.encode('utf-8')).hexdigest())"
+```
+
+Open the archive with an AES-256-capable ZIP reader such as 7-Zip, enter the displayed password, and extract into the repository root. The SHA-256 of the extracted CSV is `69ca81a0f9f45218a8b22e24a79bffc7228d0cf8f79aeed2fb41a5ae9117835a`. Keep the password, source pack and extracted CSV private.
