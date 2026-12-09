@@ -14,13 +14,13 @@
 
 **Additional findings.** Shield represents 36% of historical returns despite its higher per-order return rate. The policy breaks even at 17.9% call effectiveness on the latest selected cohort. A membership-unknown fallback provides a score and preserves routine dispatch.
 
-**AI use and recording.** OpenAI Codex (GPT-6) assisted with data inspection, implementation, evaluation, writing and the captioned recording. Logistic regression performs inference. No paid model API calls or generated-media purchases were used. Codex account/subscription cost is outside the project and unavailable to the implementation. We discarded post-outcome scoring and unnecessary third-party inference. Local recording: [walkthrough.mp4](walkthrough.mp4).
+**AI use and recording.** OpenAI Codex (GPT-6) assisted with data inspection, implementation, evaluation, writing and the captioned recording. Logistic regression performs inference. No paid model API calls or generated-media purchases were used. Codex account/subscription cost is outside the project and unavailable to the implementation. We discarded post-outcome scoring and unnecessary third-party inference. [Watch the 46-second walkthrough on Google Drive](https://drive.google.com/file/d/1PGYjhpjyWbDhVgQk04ISQJpX0n6cc3O8/view).
 
 **Monday handoff.** (1) Start the desk with `python server.py` and supply verified membership. (2) Preserve normal dispatch and randomize same-day calls among eligible standard orders. (3) Review mature return rates, call completion, actual net rupees and cancellations before expansion.
 
-**Honest hours spent.** Candidate to confirm personal time before submission.
+**Honest hours spent.** 18
 
-**Repository.** This is the public code copy. The private submission includes root-level predictions; evaluators with the original pack can also regenerate them with python train.py.
+**Repository.** [Public GitHub repository](https://github.com/shreyashkaushal42111-beep/kestrel-returns-risk). The private local repository contains the root-level predictions. Evaluators with the original pack can regenerate them with `python train.py`.
 
 **Inference cost.** ₹0 in metered API fees per score × 700 orders = ₹0 per month on the local implementation. Compute, electricity and operations still have costs; no hosting quote is assumed. The projected 124 completed calls cost roughly ₹5,580 per 700 orders, already included in the net estimate.
 
