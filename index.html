@@ -10,20 +10,30 @@
 <footer>Operations policy v4.1 · ₹45 per completed call · ₹1,150 per return · 35% pilot prevention rate</footer></main>
 <script>
 const record=document.querySelector('#record'), result=document.querySelector('#result'), example=document.querySelector('#example');
+let revision = 0;
+function invalidateResult(message){
+ revision++;
+ result.replaceChildren(message);
+}
 function loadExample(){
  const high=example.value!=='standard';
  record.value=JSON.stringify({sku:high?'KH-RV-01':'KH-AF-01',payment_mode:high?'cod':'prepaid_upi',sales_channel:'web',is_gift:'N',discount_pct:high?22:5,promised_delivery_days:high?8:3,customer_prior_orders:high?3:1,customer_prior_returns:high?1:0,shield_member:example.value==='shield'?'Y':'N'},null,2);
- result.replaceChildren('Score this order to update the recommendation.');
+ invalidateResult('Score this order to update the recommendation.');
 }
 function add(tag,text,cls,parent=result){const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;parent.append(el);return el;}
 async function run(){
+ const requestRevision = ++revision;
  result.replaceChildren();
  try{
  const data=JSON.parse(record.value);
  const response=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
- const r=await response.json();if(!response.ok)throw Error(r.error);
+ const r=await response.json();
+ if(requestRevision !== revision) return;
+ if(!response.ok)throw Error(r.error);
  add('div',(r.score*100).toFixed(1)+'%','score');add('div','Estimated return probability','sub');add('div',r.action,'action');add('div','Keep dispatch on schedule.','sub');add('hr','');const ul=add('ul','');r.reasons.forEach(reason=>add('li',reason,'',ul));add('div','Estimated net per completed call: ₹'+r.estimated_call_net_inr.toFixed(2),'sub');
- }catch(err){add('span',err.message,'error')}
+ }catch(err){
+ if(requestRevision === revision) add('span',err.message,'error');
+ }
 }
-example.onchange=loadExample;record.oninput=()=>result.replaceChildren('Order edited. Score again to update.');document.querySelector('#run').onclick=run;loadExample();
+example.onchange=loadExample;record.oninput=()=>invalidateResult('Order edited. Score again to update.');document.querySelector('#run').onclick=run;loadExample();
 </script></html>
