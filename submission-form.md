@@ -14,7 +14,7 @@
 
 **Additional findings.** Shield represents 36% of historical returns despite its higher per-order return rate. The policy breaks even at 17.9% call effectiveness on the latest selected cohort. A membership-unknown fallback provides a score and preserves routine dispatch.
 
-**AI use and recording.** OpenAI Codex (GPT-6) assisted with data inspection, implementation, evaluation, writing and the captioned recording. Logistic regression performs inference. No paid model API calls or generated-media purchases were used. Codex account/subscription cost is outside the project and unavailable to the implementation. We discarded post-outcome scoring and unnecessary third-party inference. [Watch the 46-second walkthrough on Google Drive](https://drive.google.com/file/d/1PGYjhpjyWbDhVgQk04ISQJpX0n6cc3O8/view).
+**AI use and recording.** An AI assistant helped with data inspection, implementation, evaluation, writing and the captioned recording. Logistic regression performs inference. No paid model API calls or generated-media purchases were used. The assistant subscription cost was unavailable and is excluded from the project budget. We discarded post-outcome scoring and unnecessary third-party inference. [Watch the 46-second walkthrough on Google Drive](https://drive.google.com/file/d/1PGYjhpjyWbDhVgQk04ISQJpX0n6cc3O8/view).
 
 **Monday handoff.** (1) Start the desk with `python server.py` and supply verified membership. (2) Preserve normal dispatch and randomize same-day calls among eligible standard orders. (3) Review mature return rates, call completion, actual net rupees and cancellations before expansion.
 
